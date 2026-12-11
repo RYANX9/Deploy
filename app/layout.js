@@ -20,19 +20,20 @@ export const metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
   icons: { icon: "/deploy-mark.svg", shortcut: "/deploy-mark.svg", apple: "/deploy-mark.svg" },
-  title: { default: SITE_NAME, template: "%s | Deploy" },
+  title: { default: "Next.js & Vercel Deployment Guides | Deploy", template: "%s | Deploy" },
   description: SITE_DESCRIPTION,
+  robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "/",
     siteName: SITE_NAME,
-    title: SITE_NAME,
+    title: "Next.js & Vercel Deployment Guides | Deploy",
     description: SITE_DESCRIPTION,
   },
   twitter: {
     card: "summary",
-    title: SITE_NAME,
+    title: "Next.js & Vercel Deployment Guides | Deploy",
     description: SITE_DESCRIPTION,
   },
 };

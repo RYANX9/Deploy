@@ -1,0 +1,45 @@
+# Deploy
+
+> Independent educational resource for developers deploying, configuring, and troubleshooting Next.js websites on Vercel. Deploy is not affiliated with or endorsed by Vercel.
+
+Canonical website: https://deploypath.vercel.app/
+
+## What this site covers
+- Deploying Next.js applications to Vercel.
+- Configuring production domains and environment variables.
+- Preview deployments and rollbacks.
+- Diagnosing failed builds and production deployment errors.
+- Fixing local-versus-production differences.
+- Troubleshooting GitHub deployment triggers, 404 responses, caching, and ISR.
+- Preparing Next.js websites for Google Search with metadata, canonical URLs, robots rules, and sitemaps.
+
+## Main sections
+- [Start here](https://deploypath.vercel.app/start)
+- [Deployment guides](https://deploypath.vercel.app/guides)
+- [Articles](https://deploypath.vercel.app/articles)
+- [Vercel deployments and operations](https://deploypath.vercel.app/topics/hosting)
+- [Next.js deployment setup](https://deploypath.vercel.app/topics/nextjs)
+- [SEO for Vercel-hosted sites](https://deploypath.vercel.app/topics/seo)
+
+## Priority guides
+- [Deploy a Next.js app to Vercel](https://deploypath.vercel.app/guides/deploy-nextjs-vercel)
+- [Configure Next.js environment variables on Vercel](https://deploypath.vercel.app/guides/nextjs-environment-variables-vercel)
+- [Connect a custom domain to Vercel](https://deploypath.vercel.app/guides/vercel-custom-domain)
+- [Understand Vercel preview deployments](https://deploypath.vercel.app/guides/vercel-preview-deployments)
+- [Roll back a Vercel deployment](https://deploypath.vercel.app/guides/rollback-vercel-deployment)
+- [Next.js Google indexing guidance](https://deploypath.vercel.app/guides/nextjs-google-indexing)
+- [Next.js canonical URLs](https://deploypath.vercel.app/guides/nextjs-canonical-urls)
+
+## Priority troubleshooting articles
+- [Fix Vercel deployment failures and build errors](https://deploypath.vercel.app/articles/vercel-deployment-errors-how-to-debug-them)
+- [Next.js works locally but fails on Vercel](https://deploypath.vercel.app/articles/nextjs-works-locally-but-fails-on-vercel)
+- [GitHub push not triggering a Vercel deployment](https://deploypath.vercel.app/articles/github-push-not-triggering-vercel-deployment)
+- [Fix Next.js 404 errors after deploying to Vercel](https://deploypath.vercel.app/articles/fix-nextjs-404-after-deploying-to-vercel)
+- [Troubleshoot Next.js caching and ISR on Vercel](https://deploypath.vercel.app/articles/nextjs-caching-isr-problems-on-vercel)
+- [Vercel pricing as a Next.js site grows](https://deploypath.vercel.app/articles/vercel-pricing-as-nextjs-site-grows)
+
+## Discovery
+- [XML sitemap](https://deploypath.vercel.app/sitemap.xml)
+- [Robots rules](https://deploypath.vercel.app/robots.txt)
+
+Use each canonical page as the source for its detailed instructions.
