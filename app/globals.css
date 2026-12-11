@@ -902,3 +902,76 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline-color: var(
 .home-task-arrow,.home-task-card .home-task-arrow,.path-preview-arrow { display:none !important; }
 @media(max-width:860px) { .home-task-path { column-gap:32px; } }
 @media(max-width:560px) { .home-task-path { grid-template-columns:1fr; } .home-task-path-item { padding:17px 0; } }
+
+
+/* ===== Responsive sticky header + push menu (final override) =====
+   .top-wrap = header + menu, sticky. The menu expands in normal flow right under the header,
+   so it pushes the page down from wherever you are scrolled. No transforms, no fixed heights. */
+.site-frame{overflow:visible;background:var(--b)}
+.site-shell,.site-shell-open{transform:none!important;will-change:auto;transition:none}
+.top-wrap{position:sticky;top:0;z-index:50}
+.top{position:relative;background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:box-shadow .2s ease,border-color .2s ease,background .2s ease}
+.top-wrap.is-scrolled .top{border-bottom-color:var(--l);box-shadow:0 4px 18px rgba(15,15,15,.06)}
+.top-wrap.is-open .top{background:var(--b);box-shadow:none;border-bottom-color:var(--l)}
+.top .top-inner{display:flex;align-items:center;justify-content:flex-start;gap:24px;height:auto;min-height:60px;padding-top:0;padding-bottom:0}
+.top .brand{flex:0 0 auto;gap:9px}
+.top .brand-symbol{width:28px;height:28px;flex-basis:28px}
+.top .brand-lockup strong{font-size:18px}
+.top .navbar-search{flex:0 1 340px;width:auto;min-width:200px;max-width:340px;height:38px;margin-left:auto;grid-column:auto;grid-row:auto;border-radius:10px;border-color:transparent;background:var(--s)}
+.top .navbar-search:hover{border-color:var(--l)}
+.top .navbar-search:focus-within{background:var(--b);border-color:var(--i);outline:2px solid rgba(15,15,15,.1);outline-offset:1px}
+.top .navbar-search input{font-size:14px}
+.top .navbar-search kbd{display:inline-block}
+.top .header-actions{flex:0 0 auto;margin-left:0;gap:22px;justify-content:flex-end}
+.top .header-link{display:inline;white-space:nowrap;color:var(--m)}
+.top .header-link:hover,.top .header-link[aria-current="page"]{color:var(--i)}
+.top .header-link[aria-current="page"]{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1.5px}
+.top .menu-toggle{border-left:0;padding-left:6px;margin-left:-6px}
+.search-toggle,.navbar-search-close{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--i);cursor:pointer}
+.search-toggle svg,.navbar-search-close svg{width:20px;height:20px}
+.search-toggle:hover,.navbar-search-close:hover{background:var(--s)}
+.search-toggle:focus-visible,.navbar-search-close:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+
+/* Menu: in-flow, animates its height from 0 */
+.push-menu{position:static;inset:auto;min-height:0!important;display:grid;grid-template-rows:0fr;background:#0f0f0f;color:#fff;opacity:1;visibility:hidden;transition:grid-template-rows .32s cubic-bezier(.2,.75,.25,1),visibility 0s linear .32s}
+.push-menu-open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .32s cubic-bezier(.2,.75,.25,1),visibility 0s}
+.push-menu-clip{min-height:0;overflow:hidden}
+.push-menu-open .push-menu-clip{overflow-y:auto;max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overscroll-behavior:contain}
+.push-menu .push-menu-inner{display:block;min-height:0!important;padding-top:30px;padding-bottom:34px}
+.push-menu-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+
+@media(max-width:1000px){
+  .top .top-inner{gap:16px}
+  .top .header-link{display:none}
+  .top .header-actions{gap:8px}
+  .top .navbar-search{flex:1 1 auto;max-width:420px}
+  .push-menu-groups{grid-template-columns:1fr 1fr;gap:26px 32px}
+  .push-menu-group:last-child{grid-column:1/-1}
+}
+@media(max-width:640px){
+  .top .top-inner{min-height:56px;gap:10px;justify-content:space-between}
+  .top .header-actions{margin-left:auto;gap:2px}
+  .search-toggle{display:inline-flex}
+  .top .navbar-search{display:none;position:absolute;inset:0;z-index:3;width:auto;max-width:none;min-width:0;height:auto;margin:0;padding:0 8px 0 18px;gap:10px;border:0;border-radius:0;background:var(--b)}
+  .top .navbar-search.is-open{display:flex}
+  .top .navbar-search:focus-within{outline:0;background:var(--b);border-color:transparent}
+  .top .navbar-search input{font-size:16px}
+  .top .navbar-search kbd{display:none}
+  .navbar-search-close{display:inline-flex}
+  .push-menu-open .push-menu-clip{max-height:calc(100vh - 56px);max-height:calc(100dvh - 56px)}
+  .push-menu .push-menu-inner{padding-top:22px;padding-bottom:26px}
+  .push-menu-groups{grid-template-columns:1fr 1fr;gap:22px 20px}
+  .push-menu-group a span{font-size:16px}
+}
+@media(max-width:380px){
+  .push-menu-groups{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.push-menu,.push-menu-open,.top{transition:none}}
+
+/* Menu sits ABOVE the header: opening it pushes the header and the page down together. */
+.top-wrap.is-open .top{border-top:1px solid #2c2c2c}
+.push-menu-open .push-menu-clip{max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px)}
+
+/* No scrollbar while the menu animates; it can scroll only once fully open. */
+.push-menu-clip,.push-menu-open .push-menu-clip{overflow:hidden}
+.push-menu-ready .push-menu-clip{overflow-y:auto;scrollbar-width:thin}
